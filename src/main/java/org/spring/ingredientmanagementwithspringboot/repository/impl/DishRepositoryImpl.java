@@ -2,8 +2,8 @@ package org.spring.ingredientmanagementwithspringboot.repository.impl;
 
 import org.spring.ingredientmanagementwithspringboot.datasource.Datasource;
 import org.spring.ingredientmanagementwithspringboot.entity.*;
-import org.spring.ingredientmanagementwithspringboot.entity.CategoryEnum;
-import org.spring.ingredientmanagementwithspringboot.entity.DishTypeEnum;
+import org.spring.ingredientmanagementwithspringboot.entity.Enum.CategoryEnum;
+import org.spring.ingredientmanagementwithspringboot.entity.Enum.DishTypeEnum;
 import org.spring.ingredientmanagementwithspringboot.entity.Enum.UnitType;
 import org.spring.ingredientmanagementwithspringboot.repository.DishRepository;
 import org.springframework.stereotype.Repository;

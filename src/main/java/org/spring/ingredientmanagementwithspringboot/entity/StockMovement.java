@@ -13,7 +13,7 @@ import java.util.Objects;
 public class StockMovement {
     private Integer id;
     private StockValue value;
-    private org.spring.ingredientmanagementwithspringboot.entity.MovementTypeEnum type;
+    private org.spring.ingredientmanagementwithspringboot.entity.Enum.MovementTypeEnum type;
     private Instant creationDatetime;
 
 

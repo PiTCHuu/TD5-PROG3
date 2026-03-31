@@ -1,4 +1,4 @@
-package org.spring.ingredientmanagementwithspringboot.entity;
+package org.spring.ingredientmanagementwithspringboot.entity.Enum;
 
 public enum CategoryEnum {
     VEGETABLE,

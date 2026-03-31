@@ -2,7 +2,7 @@ package org.spring.ingredientmanagementwithspringboot.repository.impl;
 
 import org.spring.ingredientmanagementwithspringboot.datasource.Datasource;
 import org.spring.ingredientmanagementwithspringboot.entity.Enum.UnitType;
-import org.spring.ingredientmanagementwithspringboot.entity.MovementTypeEnum;
+import org.spring.ingredientmanagementwithspringboot.entity.Enum.MovementTypeEnum;
 import org.spring.ingredientmanagementwithspringboot.entity.StockMovement;
 import org.spring.ingredientmanagementwithspringboot.entity.StockValue;
 import org.spring.ingredientmanagementwithspringboot.repository.StockMovementRepository;

@@ -14,13 +14,11 @@ import java.util.List;
 public class Ingredient {
     private Integer id;
     private String name;
-    private org.spring.ingredientmanagementwithspringboot.entity.CategoryEnum category;
+    private org.spring.ingredientmanagementwithspringboot.entity.Enum.CategoryEnum category;
     private Double price;
-    /* Ignore the stock movement for now */
     @JsonIgnore
     private List<StockMovement> stockMovementList;
 
-    /* getStockValueAt method */
     public StockValue getStockValueAt(Instant time, UnitType unitType) {
         List<StockMovement> concerned =  stockMovementList.stream().filter(stockMovement -> stockMovement.getCreationDatetime().isBefore(time)
         || stockMovement.getCreationDatetime().equals(time))
@@ -28,7 +26,7 @@ public class Ingredient {
         double quantity = 0.0;
         for (StockMovement sm : concerned) {
             double quantitySm = sm.getValue().getQuantity();
-            if(sm.getType() == org.spring.ingredientmanagementwithspringboot.entity.MovementTypeEnum.IN){
+            if(sm.getType() == org.spring.ingredientmanagementwithspringboot.entity.Enum.MovementTypeEnum.IN){
                 quantity += quantitySm;
             } else {
                 quantity -= quantitySm;

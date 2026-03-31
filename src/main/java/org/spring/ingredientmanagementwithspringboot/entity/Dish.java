@@ -3,7 +3,7 @@ package org.spring.ingredientmanagementwithspringboot.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.*;
-import org.spring.ingredientmanagementwithspringboot.entity.DishTypeEnum;
+import org.spring.ingredientmanagementwithspringboot.entity.Enum.DishTypeEnum;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;

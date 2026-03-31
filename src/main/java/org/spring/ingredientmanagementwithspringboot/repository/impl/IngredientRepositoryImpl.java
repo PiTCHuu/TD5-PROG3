@@ -1,7 +1,7 @@
 package org.spring.ingredientmanagementwithspringboot.repository.impl;
 
 import org.spring.ingredientmanagementwithspringboot.datasource.Datasource;
-import org.spring.ingredientmanagementwithspringboot.entity.CategoryEnum;
+import org.spring.ingredientmanagementwithspringboot.entity.Enum.CategoryEnum;
 import org.spring.ingredientmanagementwithspringboot.entity.Ingredient;
 import org.spring.ingredientmanagementwithspringboot.repository.IngredientRepository;
 import org.springframework.stereotype.Repository;
@@ -26,15 +26,10 @@ public class IngredientRepositoryImpl implements IngredientRepository {
         String ingSql = """
                 select i.id, i.name, i.category,i.price from ingredient i
                 """;
-       // String stockMovementSql = """
-         //       select id, id_ingredient, quantity, type, unit, creation_datetime from stockmovement where id_ingredient = ?
-           //     """;
         List<Ingredient> ingredients = new ArrayList<>();
         try(Connection connection = datasource.getConnection();
             PreparedStatement ingPs = connection.prepareStatement(ingSql);
-            //PreparedStatement stockMovementPs = connection.prepareStatement(stockMovementSql);
             ResultSet ingRs= ingPs.executeQuery();
-            //ResultSet stockMovementRs = stockMovementPs.executeQuery();
         ){
             if(ingRs.next()){
                 ingredients = mapResultSetToIngredients(ingRs);

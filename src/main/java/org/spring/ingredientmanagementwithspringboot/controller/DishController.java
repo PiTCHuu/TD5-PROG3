@@ -19,10 +19,10 @@ public class DishController {
     public DishController(DishService dishService) {
         this.dishService = dishService;
     }
-    @GetMapping("")
-    public ResponseEntity<List<Dish>> getAllDishes() {
-        return ResponseEntity.ok(dishService.getAllDishes());
-    }
+    //@GetMapping("")
+    //public ResponseEntity<List<Dish>> getAllDishes() {
+    //    return ResponseEntity.ok(dishService.getAllDishes());
+    //}
 
     @PutMapping("/{id}/ingredients")
     public ResponseEntity<?> updateDishIngredient(@PathVariable int id,@RequestBody List<DishIngredient> dishIngredientList) {
@@ -34,5 +34,28 @@ public class DishController {
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
+    }
+
+    @PostMapping("")
+    public ResponseEntity<?> createDishes(@RequestBody List<Dish> dishes) {
+        try {
+            List<Dish> savedDishes = dishService.saveAll(dishes);
+            return ResponseEntity.status(HttpStatus.CREATED).body(savedDishes);
+        } catch (RuntimeException e) {
+            // Gestion du message spécifique pour le nom déjà existant
+            if (e.getMessage().contains("already exists")) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+            }
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage());
+        }
+    }
+
+    @GetMapping("")
+    public ResponseEntity<List<Dish>> getDishes(
+            @RequestParam(required = false) Double priceUnder,
+            @RequestParam(required = false) Double priceOver,
+            @RequestParam(required = false) String name) {
+
+        return ResponseEntity.ok(dishService.searchDishes(priceUnder, priceOver, name));
     }
 }

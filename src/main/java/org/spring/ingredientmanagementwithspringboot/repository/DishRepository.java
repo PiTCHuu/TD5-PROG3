@@ -10,4 +10,8 @@ public interface DishRepository {
     Dish findOne(int id);
     List<DishIngredient> findIngredientsByDishId(int id);
     boolean checkIfExist(int id);
+
+    Dish save(Dish dish);
+    Dish findByName(String name);
+    List<Dish> findAllFiltered(Double priceUnder, Double priceOver, String name);
 }

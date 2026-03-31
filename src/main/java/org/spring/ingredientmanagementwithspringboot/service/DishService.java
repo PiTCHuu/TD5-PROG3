@@ -54,4 +54,25 @@ public class DishService {
         }
         return this.getDishById(id);
     }
+
+    public List<Dish> saveAll(List<Dish> dishes) {
+        List<Dish> result = new ArrayList<>();
+        for (Dish dish : dishes) {
+            // 1. Vérifier si le nom existe déjà
+            if (dishRepository.findByName(dish.getName()) != null) {
+                throw new RuntimeException("Dish.name=" + dish.getName() + " already exists");
+            }
+            // 2. Sauvegarder
+            result.add(dishRepository.save(dish));
+        }
+        return result;
+    }
+
+    public List<Dish> searchDishes(Double pMax, Double pMin, String name) {
+        // Si aucun filtre n'est présent, on renvoie tout
+        if (pMax == null && pMin == null && name == null) {
+            return dishRepository.findAll();
+        }
+        return dishRepository.findAllFiltered(pMax, pMin, name);
+    }
 }

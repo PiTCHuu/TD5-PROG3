@@ -1,46 +1,41 @@
-### Get all ingredients
-GET localhost:8080/ingredients
-
-### Get ingredient by ID
-GET localhost:8080/ingredients/1
-
-### Get stock value at specific time
-GET localhost:8080/ingredients/1/stock?at=2024-06-01T12:00:00Z&unit=KG
-
-### Get all dishes
+### Récupérer tous les plats (Sans filtres)
 GET localhost:8080/dishes
 
+### Filtrer les plats par nom (contient 'Pizza')
+GET localhost:8080/dishes?name=Pizza
 
-### Associate ingredients to dish (replace all existing ingredients)
-PUT localhost:8080/dishes/1/ingredients
+### Filtrer les plats par prix maximum (Moins de 15.5)
+GET localhost:8080/dishes?priceUnder=15.5
+
+### Filtrer avec plusieurs critères (Nom + Prix min + Prix max)
+GET localhost:8080/dishes?name=a&priceOver=5.0&priceUnder=25.0
+
+### Créer une liste de nouveaux plats (Test nominal - 201 Created)
+POST localhost:8080/dishes
 Content-Type: application/json
 
 [
   {
-    "ingredient": {
-      "id": 1
-    },
-    "quantity_required": 2.5,
-    "unit": "KG"
+    "name": "Burger Gourmet",
+    "dishType": "MAIN_COURSE",
+    "price": 18.5
   },
   {
-    "ingredient": {
-      "id": 3
-    },
-    "quantity_required": 1,
-    "unit": "PCS"
-  },
-  {
-    "ingredient": {
-      "id": 5
-    },
-    "quantity_required": 3,
-    "unit": "PCS"
+    "name": "Tarte au Citron",
+    "dishType": "DESSERT",
+    "price": 7.0
   }
 ]
 
-### Dissociate all ingredients from dish (empty list)
-PUT localhost:8080/dishes/1/ingredients
+### Tester le doublon de nom (Doit retourner 400 Bad Request)
+# Note : Utilisez un nom qui existe déjà dans votre base
+POST localhost:8080/dishes
 Content-Type: application/json
 
-[]
+[
+  {
+    "name": "Burger Gourmet",
+    "dishType": "MAIN_COURSE",
+    "price": 12.0
+  }
+]

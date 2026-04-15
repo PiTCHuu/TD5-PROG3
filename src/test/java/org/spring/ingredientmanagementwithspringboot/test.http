@@ -1,41 +1,67 @@
-### Récupérer tous les plats (Sans filtres)
-GET localhost:8080/dishes
+### Filtre par prix maximum uniquement (priceUnder)
+GET http://localhost:8080/dishes?priceUnder=10.0
 
-### Filtrer les plats par nom (contient 'Pizza')
-GET localhost:8080/dishes?name=Pizza
+### Filtre par prix minimum uniquement (priceOver)
+GET http://localhost:8080/dishes?priceOver=20.0
 
-### Filtrer les plats par prix maximum (Moins de 15.5)
-GET localhost:8080/dishes?priceUnder=15.5
+### Filtre par recherche textuelle (name)
+# Doit trouver "Salade César" si n=Salade
+GET http://localhost:8080/dishes?name=Salade
 
-### Filtrer avec plusieurs critères (Nom + Prix min + Prix max)
-GET localhost:8080/dishes?name=a&priceOver=5.0&priceUnder=25.0
+### Filtre combiné (La totale)
+# Trouve les plats contenant 'e', entre 10€ et 25€
+GET http://localhost:8080/dishes?name=e&priceOver=10.0&priceUnder=25.0
 
-### Créer une liste de nouveaux plats (Test nominal - 201 Created)
-POST localhost:8080/dishes
+### Test paramètres vides (Doit retourner la liste complète sans filtrer)
+GET http://localhost:8080/dishes
+
+### Test de création groupée (Succès - 201 Created)
+# Vérifie que la réponse contient bien les IDs générés par la base de données
+POST http://localhost:8080/dishes
 Content-Type: application/json
 
 [
   {
-    "name": "Burger Gourmet",
-    "dishType": "MAIN_COURSE",
-    "price": 18.5
+    "name": "Salade César",
+    "dishType": "STARTER",
+    "price": 8.50
   },
   {
-    "name": "Tarte au Citron",
+    "name": "Entrecôte frites",
+    "dishType": "MAIN_COURSE",
+    "price": 22.00
+  },
+  {
+    "name": "Crème Brûlée",
     "dishType": "DESSERT",
-    "price": 7.0
+    "price": 6.50
   }
 ]
 
-### Tester le doublon de nom (Doit retourner 400 Bad Request)
-# Note : Utilisez un nom qui existe déjà dans votre base
-POST localhost:8080/dishes
+### Test de doublon partiel (Échec - 400 Bad Request)
+# Si "Salade César" a été créé juste au-dessus, ce test doit renvoyer :
+# "Dish.name=Salade César already exists"
+POST http://localhost:8080/dishes
 Content-Type: application/json
 
 [
   {
-    "name": "Burger Gourmet",
-    "dishType": "MAIN_COURSE",
-    "price": 12.0
+    "name": "Salade César",
+    "dishType": "STARTER",
+    "price": 9.00
   }
 ]
+
+### Test d'erreur serveur (Échec - 500 Internal Server Error)
+# Test à simuler en envoyant un JSON malformé ou en coupant la BDD
+POST http://localhost:8080/dishes
+Content-Type: application/json
+
+[
+  {
+    "name": "Plat Invalide",
+    "dishType": "CATEGORIE_QUI_N_EXISTE_PAS",
+    "price": "pas_un_nombre"
+  }
+]
+
